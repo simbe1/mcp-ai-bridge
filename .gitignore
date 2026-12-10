@@ -16,6 +16,7 @@
 /wp-env.override.json
 .env
 .env.local
+/github-api.txt
 
 # OS and editor noise
 .DS_Store
