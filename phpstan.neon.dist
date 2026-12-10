@@ -1,0 +1,13 @@
+parameters:
+	level: 6
+	paths:
+		- mcp-ai-bridge.php
+		- includes
+	fileExtensions:
+		- php
+	excludePaths:
+		analyse:
+			- includes/Admin/views/*
+	treatPhpDocTypesAsCertain: false
+	dynamicConstantNames:
+		- McpAiBridge\VERSION

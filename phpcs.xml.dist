@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<ruleset name="MCP AI Bridge">
+	<description>Coding standards for MCP AI Bridge.</description>
+
+	<file>.</file>
+
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/tests/e2e/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="colors"/>
+	<arg value="ps"/>
+	<arg name="parallel" value="8"/>
+
+	<config name="minimum_wp_version" value="7.1"/>
+	<config name="minimum_supported_wp_version" value="7.1"/>
+	<config name="testVersion" value="8.1-"/>
+
+	<rule ref="WordPress-VIP-Go"/>
+	<rule ref="WordPressVIPMinimum"/>
+
+	<rule ref="WordPress">
+		<!-- Abilities are registered on an explicit hook, not a file load. -->
+		<exclude name="WordPress.WP.GlobalVariablesOverride"/>
+	</rule>
+
+	<!--
+		This plugin is PSR-4 autoloaded (see composer.json), so class files are
+		named after their class in StudlyCase. The WPCS filename convention
+		(`class-comment.php`) is mutually exclusive with that, so the whole
+		WordPress.Files.FileName family is excluded rather than suppressed
+		file by file.
+	-->
+	<rule ref="WordPress.Files.FileName">
+		<exclude-pattern>*</exclude-pattern>
+	</rule>
+
+	<rule ref="Universal.Operators.DisallowShortTernary"/>
+	<rule ref="WordPress.PHP.YodaConditions"/>
+
+	<rule ref="WordPress.WP.Capabilities">
+		<!--
+			The sniff reports every literal passed to current_user_can(),
+			including the ones only reached as a fallback in an `||` chain, so
+			legitimate alternatives have to be declared.
+		-->
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="comment_posts"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="mcp-ai-bridge"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!--
+		Test support code, not shipped code.
+
+		The docblock sniffs are dropped because a test method name is its
+		description, and a `@return void` docblock on a test adds nothing. The
+		structural sniffs are dropped because the WordPress stub layer has to
+		declare functions and stand-in classes in the global namespace, in one
+		file, which is the opposite of what those sniffs ask for.
+	-->
+	<rule ref="Squiz.Commenting">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="Generic.Commenting.DocComment">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="Generic.Files.OneObjectStructurePerFile">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="Universal.Files.SeparateFunctionsFromOO">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+
+	<!--
+		The WordPress stub layer has to declare its functions and stand-in
+		classes in the global namespace, which requires a bare `namespace {}`
+		block, and it has to match WordPress's real signatures — including
+		parameters the stub does not need.
+	-->
+	<rule ref="Universal.Namespaces.DisallowCurlyBraceSyntax">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="Universal.Namespaces.DisallowDeclarationWithoutName">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+	<rule ref="Generic.CodeAnalysis.UnusedFunctionParameter">
+		<exclude-pattern>/tests/*</exclude-pattern>
+	</rule>
+</ruleset>

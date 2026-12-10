@@ -1,0 +1,25 @@
+# Dependencies
+/vendor/
+
+# Build artifacts and local tooling
+/mcp-ai-bridge.zip
+/composer.phar
+
+# Tooling caches
+/.phpunit.cache/
+/.phpunit.result.cache
+/phpstan.neon
+/phpcs.xml
+/phpunit.xml
+
+# Local overrides
+/wp-env.override.json
+.env
+.env.local
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
