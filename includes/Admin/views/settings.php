@@ -82,7 +82,7 @@ $retention_days = Settings::get_int( 'retention_days', 90 );
 			<span class="mcp-ai-bridge__eyebrow"><?php esc_html_e( 'Model Context Protocol', 'mcp-ai-bridge' ); ?></span>
 			<h1><?php esc_html_e( 'MCP AI Bridge', 'mcp-ai-bridge' ); ?></h1>
 			<p class="mcp-ai-bridge__lede">
-				<?php esc_html_e( 'Connect any MCP-compatible AI client to this site, and connect this site to any AI model.', 'mcp-ai-bridge' ); ?>
+				<?php esc_html_e( 'Manage your WordPress site from the AI chat you already use.', 'mcp-ai-bridge' ); ?>
 			</p>
 			<p class="mcp-ai-bridge__hero-meta">
 				<span class="mcp-ai-bridge__pill mcp-ai-bridge__pill--<?php echo esc_attr( $overall_status ); ?>">

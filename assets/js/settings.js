@@ -219,7 +219,7 @@
 					params: {
 						protocolVersion: '2025-06-18',
 						capabilities: {},
-						clientInfo: { name: 'mcp-ai-bridge-admin', version: '1.2.5' }
+						clientInfo: { name: 'mcp-ai-bridge-admin', version: '1.2.6' }
 					}
 				} )
 			} )

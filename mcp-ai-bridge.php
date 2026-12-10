@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       MCP AI Bridge
  * Plugin URI:        https://profiles.wordpress.org/simbe1/
- * Description:       Exposes WordPress Abilities as Model Context Protocol tools, so AI clients can read and manage site content through a secure, capability-checked endpoint.
- * Version:           1.2.5
+ * Description:       Manage your WordPress site from the AI chat you already use. Exposes WordPress Abilities as Model Context Protocol tools through a secure, capability-checked endpoint.
+ * Version:           1.2.6
  * Requires at least: 7.1
  * Requires PHP:      8.1
  * Author:            simbe1
@@ -21,7 +21,7 @@ namespace McpAiBridge;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '1.2.5';
+const VERSION = '1.2.6';
 
 /**
  * Minimum supported WordPress version.

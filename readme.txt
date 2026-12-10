@@ -4,11 +4,11 @@ Tags: mcp, ai, abilities, rest api, ai client
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.2.5
+Stable tag: 1.2.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Expose WordPress Abilities as MCP tools so AI clients can securely read and manage site content.
+Manage your WordPress site from the AI chat you already use.
 
 == Description ==
 
@@ -36,6 +36,9 @@ WordPress 7.1 or newer, because the plugin relies on the Abilities API and its `
 
 == Changelog ==
 
+= 1.2.6 =
+* Updated the tagline across the admin screen, plugin header, and documentation.
+
 = 1.2.5 =
 * Added OpenCode to the client connection examples.
 
@@ -52,6 +55,9 @@ WordPress 7.1 or newer, because the plugin relies on the Abilities API and its `
 * Fixed admin asset URLs.
 
 == Upgrade Notice ==
+
+= 1.2.6 =
+Tagline and documentation update; no settings changes required.
 
 = 1.2.5 =
 Documentation update; no settings changes required.

@@ -1,6 +1,6 @@
 # MCP AI Bridge
 
-Connect any MCP-compatible AI client to this WordPress site.
+Manage your WordPress site from the AI chat you already use.
 
 This plugin is the **inbound** half of a bidirectional AI bridge: it exposes
 WordPress Abilities as MCP tools, so an AI client can read and manage site
